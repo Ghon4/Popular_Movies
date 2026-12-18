@@ -2,6 +2,8 @@ package com.example.android.popularmovies.Utils;
 
 import android.net.Uri;
 
+import com.example.android.popularmovies.BuildConfig;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -17,7 +19,7 @@ public final class NetworkUtils {
 
     private static final String BASE_URL = "https://api.themoviedb.org/3/movie/";
     private static final String API = "api_key";
-    private static final String API_KEY = "6f520821cbe7d8a6623235903a2787d5";
+    private static final String API_KEY = BuildConfig.TMDB_API_KEY;
 
 
     public static URL buildUri(String type) {
