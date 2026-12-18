@@ -10,6 +10,18 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+
+        // The two keys live in local.properties, which is not committed, and reach
+        // the code through BuildConfig. See the README for where to get them.
+        def localProperties = new Properties()
+        def localPropertiesFile = rootProject.file('local.properties')
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.withInputStream { localProperties.load(it) }
+        }
+        def tmdbKey = localProperties.getProperty('TMDB_API_KEY', '')
+        def youtubeKey = localProperties.getProperty('YOUTUBE_API_KEY', '')
+        buildConfigField "String", "TMDB_API_KEY", "\"${tmdbKey}\""
+        buildConfigField "String", "YOUTUBE_API_KEY", "\"${youtubeKey}\""
     }
     buildTypes {
         release {
